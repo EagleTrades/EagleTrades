@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Трейдинг Преміум</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  overflow-x:hidden;
+}
+header {
+  background: linear-gradient(135deg,#1c1c1c,#0a0a0a);
+  padding:50px 20px;
+  text-align:center;
+  box-shadow:0 6px 35px rgba(0,0,0,0.8);
+}
+header h1 {
+  font-size:3rem;
+  background: linear-gradient(90deg,#ffd700,#ff8c00,#ff4500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGradient 3s linear infinite;
+  text-shadow: 2px 2px 20px rgba(0,0,0,0.7);
+}
+@keyframes textGradient {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.container {
+  max-width:900px;
+  margin:auto;
+  padding:30px 20px;
+  position: relative;
+  height:650px;
+}
+.lesson {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transform: scale(0.95);
+  transition: all 0.8s ease;
+  border-radius:20px;
+  padding:30px;
+  box-sizing:border-box;
+  box-shadow:0 12px 50px rgba(0,0,0,0.9);
+  background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+  background-size: 400% 400%;
+  animation: bgGradient 15s ease infinite;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  overflow-y:auto;
+}
+.lesson.visible {
+  opacity:1;
+  transform: scale(1);
+  z-index:10;
+}
+@keyframes bgGradient {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.lesson h2 {
+  font-size:2rem;
+  background: linear-gradient(90deg, #ffd700, #ffb800, #ff4500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.lesson p {
+  line-height:1.6;
+  font-size:1.05rem;
+  margin-bottom:20px;
+}
+.lesson img {
+  width:75%;
+  max-height:100%;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:20px;
+  border:2px solid #ffd700;
+  box-shadow: 0 8px 25px rgba(255,215,0,0.6);
+}
+.buttons {
+  margin-top:auto;
+}
+a.button {
+  display:inline-block;
+  padding:14px 28px;
+  margin-right:10px;
+  margin-bottom:10px;
+  background: linear-gradient(90deg,#ffd700,#ffb800,#ff4500);
+  color:#0b0b0b;
+  text-decoration:none;
+  font-weight:600;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(255,215,0,0.5);
+  transition: all 0.4s ease;
+}
+a.button:hover {
+  background: linear-gradient(90deg,#ffb800,#ffd700,#ff4500);
+  transform: translateY(-3px);
+  box-shadow:0 12px 35px rgba(255,215,0,0.8);
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Краткий Урок трейдингу</h1>
+</header>
+<div class="container">
+  <div class="lesson visible" id="lesson1">
+    <h2>Урок 1: Основи трейдингу</h2>
+    <img src="images/lesson1.jpg" alt="Графік 1">
+    <p>Основи купівлі-продажу фінансових активів. Розуміння активів, ордерів, стоп-лосс, тейк-профіт.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="nextLesson(2)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson2">
+    <h2>Урок 2: Види графіків</h2>
+    <img src="images/lesson2.jpg" alt="Графік 2">
+    <p>Лінійний, свічковий, баровий графіки. Свічковий графік дає детальну картину ринку.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(1)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(3)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson3">
+    <h2>Урок 3: Ризик-менеджмент</h2>
+    <img src="images/lesson3.jpg" alt="Графік 3">
+    <p>Не ризикуй більше 1–2% депозиту на одну угоду. Використовуй стоп-лосс та тейк-профіт.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(2)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(4)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson4">
+    <h2>Урок 4: Типи ордерів</h2>
+    <img src="images/lesson4.jpg" alt="Графік 4">
+    <p>Ринковий ордер, лімітний ордер, стоп-ордер. Як їх використовувати для відкриття та закриття позицій.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(3)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(5)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson5">
+    <h2>Урок 5: Свічкові формації</h2>
+    <img src="images/lesson5.jpg" alt="Графік 5">
+    <p>Основні свічкові патерни: молот, повішений, поглинання, додж. Вони допомагають прогнозувати рух ціни.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(4)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(6)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson6">
+    <h2>Урок 6: Технічний аналіз</h2>
+    <img src="images/lesson6.png" alt="Графік 6">
+    <p>Використання графіків та індикаторів для прогнозування руху ціни.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(5)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(7)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson7">
+    <h2>Урок 7: Індикатори</h2>
+    <img src="images/lesson7.png" alt="Графік 7">
+    <p>RSI, MACD, SMA, EMA. Як їх налаштувати і використовувати для торгівлі.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(6)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(8)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson8">
+    <h2>Урок 8: Підтримка та опір</h2>
+    <img src="images/lesson8.jpg" alt="Графік 8">
+    <p>Як знаходити рівні підтримки та опору для визначення точок входу та виходу.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(7)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(9)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson9">
+    <h2>Урок 9: Тренди та канали</h2>
+    <img src="images/lesson9.png" alt="Графік 9">
+    <p>Визначення висхідного, низхідного та бокового тренду. Використання каналів для торгівлі.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(8)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(10)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson10">
+    <h2>Урок 10: Свічкові комбінації</h2>
+    <img src="images/lesson10.jpg" alt="Графік 10">
+    <p>Комбінації свічок для підтвердження сигналів на покупку чи продаж.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(9)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(11)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson11">
+    <h2>Урок 11: Фундаментальний аналіз</h2>
+    <img src="images/lesson11.jpg" alt="Графік 11">
+    <p>Аналіз економічних новин, звітів компаній, вплив на ринок.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(10)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(12)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson12">
+    <h2>Урок 12: Психологія трейдера</h2>
+    <img src="images/lesson12.png" alt="Графік 12">
+    <p>Контроль емоцій, дисципліна, планування угод.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(11)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(13)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson13">
+    <h2>Урок 13: Таймфрейми</h2>
+    <img src="images/lesson13.jpg" alt="Графік 13">
+    <p>Як вибирати таймфрейм для графіка: короткострокові, середньострокові, довгострокові стратегії.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(12)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(14)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson14">
+    <h2>Урок 14: Мартингейл і стратегії управління ставками</h2>
+    <img src="images/lesson14.png" alt="Графік 14">
+    <p>Ризики та переваги стратегій на основі збільшення ставок.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(13)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(15)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson15">
+    <h2>Урок 15: Ліквідність і спред</h2>
+    <img src="images/lesson15.jpg" alt="Графік 15">
+    <p>Що таке ліквідність, як обирати активи з низьким спредом для торгівлі.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(14)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(16)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson16">
+    <h2>Урок 16: Мартингейл і анти-мартингейл</h2>
+    <img src="images/lesson16.jpg" alt="Графік 16">
+    <p>Як працюють системи збільшення та зменшення ставок, ризики.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(15)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(17)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson17">
+    <h2>Урок 17: Свічкові патерни продовження</h2>
+    <img src="images/lesson17.jpg" alt="Графік 17">
+    <p>Три методи продовження тренду: три білі солдати, три чорні ворони, прапор.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(16)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(18)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson18">
+    <h2>Урок 18: Свічкові патерни розвороту</h2>
+    <img src="images/lesson18.png" alt="Графік 18">
+    <p>Харамі, пін-бар, поглинання — сигнали зміни тренду.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(17)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(19)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson19">
+    <h2>Урок 19: Підведення підсумків по стратегіях</h2>
+    <img src="images/lesson19.jpg" alt="Графік 19">
+    <p>Як поєднувати технічний та фундаментальний аналіз, таймфрейми, свічкові патерни.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(18)">← Назад</a>
+      <a href="#" class="button" onclick="nextLesson(20)">→ Наступний урок</a>
+    </div>
+  </div>
+  <div class="lesson" id="lesson20">
+    <h2>Урок 20: Практичні поради для новачків</h2>
+    <img src="images/lesson20.png" alt="Графік 20">
+    <p>Не ризикуй великими сумами, веди журнал угод, постійно аналізуй помилки, тренуйся на демо.</p>
+    <div class="buttons">
+      <a href="#" class="button" onclick="prevLesson(19)">← Назад</a>
+    </div>
+  </div>
+</div>
+<script>
+let currentLesson = 1;
+function showLesson(id){
+  const allLessons = document.querySelectorAll('.lesson');
+  allLessons.forEach(l=>l.classList.remove('visible'));
+  const lesson = document.getElementById('lesson'+id);
+  lesson.classList.add('visible');
+  currentLesson = id;
+}
+
+function nextLesson(id){
+  showLesson(id);
+}
+function prevLesson(id){
+  showLesson(id);
+}
+</script>
+</body>
+</html>
